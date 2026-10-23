@@ -9,6 +9,16 @@ end
 
 function M.get_project_type()
 	local dir = vim.fn.getcwd()
+	local name = vim.api.nvim_buf_get_name(0)
+	local extension = vim.fn.fnamemodify(name, ":e")
+
+	if extension == "py" then
+		return "python"
+	end
+
+	if extension == "lua" then
+		return "lua"
+	end
 
 	if vim.fn.filereadable(dir .. "/conanfile.py") == 1 then
 		return "conan"
@@ -32,10 +42,6 @@ function M.get_project_type()
 
 	if vim.fn.globpath(dir, "*.csproj") ~= "" then
 		return "dotnet"
-	end
-
-	if vim.fn.expand("%:t"):match("^.+%.(.+)$") == "lua" then
-		return "lua"
 	end
 
 	if vim.fn.globpath(dir, "*.ino") ~= "" then
@@ -428,6 +434,9 @@ local function project_run()
 		vim.cmd("so")
 	elseif type == "arduino" then
 		vim.cmd("!arduino-cli upload -p /dev/ttyACM0 --fqbn adafruit:nrf52:feather52840 . ")
+	elseif type == "python" then
+		local file_name = vim.api.nvim_buf_get_name(0)
+		vim.cmd("!python " .. file_name)
 	end
 end
 
