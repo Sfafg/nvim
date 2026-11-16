@@ -373,6 +373,12 @@ local function show_jump_list()
 end
 
 vim.keymap.set("n", "<leader>jj", function()
+	local ext = vim.fn.expand("%:e")
+	if ext == "tex" then
+		vim.cmd("VimtexView")
+		return
+	end
+
 	M.jump_based_on_extension({
 		extensions = {
 			{ "c", "cpp", "h", "hpp" },

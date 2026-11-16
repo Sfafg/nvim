@@ -30,13 +30,48 @@ return {
 					"%.jpg",
 					"%.png",
 					"__pycache__",
-					"__pycache__",
 					"%.o",
 					"%.out",
-					"CMakeFiles\\",
-					".cmake\\",
-					".cache\\",
-					"%.cmake",
+
+					-- LaTeX auxiliary files
+					"%.aux",
+					"%.bbl",
+					"%.bcf",
+					"%.blg",
+					"%.fdb_latexmk",
+					"%.fls",
+					"%.idx",
+					"%.ilg",
+					"%.ind",
+					"%.lof",
+					"%.log",
+					"%.lot",
+					"%.nav",
+					"%.nlo",
+					"%.out",
+					"%.snm",
+					"%.synctex%.gz",
+					"%.toc",
+					"%.vrb",
+					"%.xdv",
+
+					-- Bibliography and glossaries
+					"%.run%.xml",
+					"%.acn",
+					"%.acr",
+					"%.alg",
+					"%.glg",
+					"%.glo",
+					"%.gls",
+					"%.ist",
+
+					-- Build directories
+					"_minted-",
+					"%.latexmkrc",
+
+					-- Other
+					"%.pdf",
+					"%.synctex",
 				},
 			},
 		})
